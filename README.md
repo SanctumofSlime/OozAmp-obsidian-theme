@@ -13,6 +13,7 @@ Everything that isn't your note is one pool of lit green gel. Notes sit in it wi
 
 With the Style Settings plugin, Settings > Style Settings > OozAmp Gel has:
 
+- **Tab style:** how files in the file explorer and tabs in the main tab bar look. **Goo blobs** is the original look. **Vat monitor** shows them as glowing VT323 text on a dark monitor screen with a lime rim. **Melted column** turns them into one column of slime where each row melts off to the right by its own amount and the open one reaches all the way out. The same three looks are in the OozAmp Gel Zen theme and the OozAmp player.
 - **Unstick the blobs:** hide the goo necks between files, outline items and tabs.
 - **Plain gel background:** drop the lit gel strip and use the flat gel only.
 - **Plain ribbon buttons:** small blobs instead of sewer pipes in the left ribbon.

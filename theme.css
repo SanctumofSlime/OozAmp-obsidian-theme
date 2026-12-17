@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OozAmp Gel — Neon Vat · v5.7.0
+   OozAmp Gel — Neon Vat · v5.8.0
    An Obsidian theme by Sanctum of Slime. Dark only.
    Fonts: Rubik Wet Paint, Silkscreen, VT323 (SIL Open Font License 1.1,
    see the OFL-*.txt files). Built in so they work offline.
@@ -37,6 +37,23 @@
 name: OozAmp Gel
 id: oozamp-gel
 settings:
+  -
+    id: ooz-tab-style
+    title: Tab style
+    description: How files in the file explorer and tabs in the main tab bar look. Goo blobs is the original look; Vat monitor and Melted column match the OozAmp Zen theme and player.
+    type: class-select
+    allowEmpty: false
+    default: ooz-tabs-goo
+    options:
+      -
+        label: Goo blobs
+        value: ooz-tabs-goo
+      -
+        label: Vat monitor
+        value: ooz-tabs-monitor
+      -
+        label: Melted column
+        value: ooz-tabs-melted
   -
     id: ooz-no-bridges
     title: Unstick the blobs
@@ -871,6 +888,182 @@ body.ooz-no-bridges .workspace-split.mod-sidedock .tree-item-self::after { displ
   color: #eaff6a;
 }
 
+/* ==========================================================================
+   TAB STYLE — Style Settings > OozAmp Gel > Tab style
+   Goo blobs (default, above), Vat monitor, or Melted column. The same three
+   looks as the OozAmp Gel Zen theme and the OozAmp player. Covers the file
+   explorer and the main tab bar; outline, search and bookmarks keep their blobs.
+   Plain CSS only: no blur, no SVG filters, no animation.
+   ========================================================================== */
+body {
+  --ooz-skull-img: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAOp0lEQVR42rWYeZBdxXXGf9197333vm0WbTOagdEMGmaQrIFBgAOKQBCDBAjJihmC7aLKRGypJDICk7DE1oKC7QCuCpaXBBQIplBYgnHACAJit0CAwJJGCO0azb6vb733duePNxpkG7EkTle9peq97vv16XO+/s4n+PxDAFIgQoSktDRMDBn+xLK4QErm2IoaKSk3IMKQPVrTbQQvufD0UKc8AgJDeHQtCejP+9DPMxSIUAiBsXWdW8TKsnJ17vTpFXWTJ0+SU6dOoby8nFg8QTqVJp1O0dnVQXdXN4cOtXR1dOZ+kUtzqLyC9zv3yK1a6/E1P0b8fwEoBVJ7U3SZFtzR2Hji8qVfXewtWHA+5WXlxGJx7dkegDAYUXiy0j4+Y6kxOjra5a5dzWx++WU2b36VsRHzUmVFfMWurandYD4T5KcBFKtWrRJr1qzVVqlZUV0dv+Waa79V+fW/+DpTiqeGWZ0Tvp+TYagZj8jvThYCpRSWZRnP8rRPwDvvvCMffOhB8cKm14YDw9UjLfKXBm2NgzTHObpPA7dGT5nBusuW/uldd9/zw+SShUsDLbRIZVMyCAJhTAGIlPIPXkIIjIEwDEUml5G+78sZM6rE4sWLwylTS7xdu3Y2pYJMv86orcaYo3lpPg9AeRRc7enJH/3TPWv/7uaVtwTFxSWMpkcUII4CEOLTM0SIjzcghCCfz+P7gTxz7hlm4UVfEe3t+y7dc7jthG9cu+jVne/sz34SSPFJR2MMVM9x777vJ/d858L5C4OB1MAEsD/GCIKAZCJpjhxp0bfefofasuX9D6wUF/f00P37FX5sBCUgKhtis70i//F1d33vG4sXXqYHRgekUkp8VrS+yJBSksvnRLKoSH5t2TLfcnTFjo92npaoOfPJkbazNXz4CUfchBS7lQ5l7p7Va1Yu+csrr/EHxgYsy7L+eMh+76S01oRhqC6ctzDYc7B55qvPveZJf8/zplDd5liAUuyW2hh9+rduWHTP7bd8VwymBi2l1P8LuGNBAmT8tJh3znw9MtJ65vvv7X9ZGHkEjGT8TaxatQpjopPnXlDxwM033eRl/az8pPw0xjBecf+rcXT+sWuMgxTFJcWsWbvaOf/Sk9cbU++Ywp+EbGpCrl1zp05WjN12881/01hVXh1kc1l5bEGEYYFLLcvCtiy01l8YqNYaKSWO42DbNmAm+FMIwcjoiJqUnBou+/OljXbiwyulUIbzUPLJJ1Vo0F+68MIzrl100SXhUHpIKaUmFgVIxpOAYWBggIGBAaJRj0gk8okEfbyoJWIJfN+nra2V3t4epJQkYnG0LvxuKYtsmOG88841M2clvmnQrFqwSlsYg1vKkoWXLEq4lhdmslmhlEJrjetG8PN57t9wP5s2vUh/fxe+b1iw4Fyuv/4aKitOJJ1Jczz6McYghMBxHF7c/BLr16+npeUw0WiUysoTueqqb3LJJReTzweEYUAul5OVFSeIhoY5jbu3bim9c+2dAwoMJ9Q5f/vXf3XDrJIpk0wYhBLAdV1aW1u5ceV3ePjhp+jp6SGdTpNOp9n2/m6effZZZs6spr6ujlw+f1zSjtgRvv+Du1i79m56e/sxJiSVynLkSDebNr1IX183Xz7rTBzHIQgCkfASpqW1Jbr5v999ThjZIoHkjBNPbKyoqBR+3hfGGCzLoq+3l+uuu5433thGSYkiGpU4lsCxBMVFiuGhYW66+e/ZsWMHnuv9wXFrrYlH4/zL/T/nZz/7D2IxRdSTKAmWJYjFJPG4YsOGp1i1ehW2shAINFrPmn2KmFTBOdpoJBaNxSXFNZ4XIwgCaYzBc1z+65ln2L27nZISmyAICbVmRBtGtSEfhHhRxdBQhvvuuw9t9O9E0BhDJBJh7/49PHD/gxQVSTCaQGuyGkJjMFoThprJkyUvvPASO3c140U9/NAvSLekOg0MEpv60tJS6dmePhoFjaG5uRnLEmgdYgAbWOrCRRGICvCDkHhcsOWtrWzfsR13PIrGFKozYkV49pln6e/PYFsC3xgiQJ1VmB9QkLAAuRzs2fMRlrIIgkCUFJcyubS0AYhJHIqOTfKjkZBSYoxBIkgZWObCT4tgQzFc6UHagCUl6ZSmeedOHGmjtca2baSU5IM8O3buQCoxcfuvTsLTpfBgMUyWR0EWRIVS1lFKk47jEI1FZ+IxWypJLJ1OoQknhIIA4vH4hJowQEJAYArfW4KP1UoQQk9P7wRPtra2ApDOpBkeHsFShtAY4gLOtqFUQrmCcBy1GV8nkYhjxrcihDSWZdlunDpLSopKSktQWOZY8k0kEoAgHAf3UAa2B5CU8Ea+cEyhASkF/f39RIjw69d/zSO/eJiHH36EvoE+RkdHkUogjCFt4KaRQorsCKBPQ0QUIEoBiXhiori8qGcSibgQglmWpUjU19X/gdCur68vTJaCMCxI3jfzhc+YGO+gpCAMDVUzqtBo/v2hh9jyVjNvvf0W88+aT1lZGXv3tuO6FiYI2JIvbM6mAE5ISRDA1GlFzKiuJp/PY4whZsfMtGnTCEI8GXE5Ul1TQ0gojorLdDbN+QsWcPrpJ9PbGxSku5QkLUWJpVDjqnlgIKC+rozLl13O4Z7DdHR24vua7du341ouy5cvJxq1GRsLkFKQUJISSxJThflhqBkc1DQ1XUFFeQX5CT4VwvOihD49MpshNzo8gmQ8/4QgDEKiXox77r6XP7vgLNLpkLGUZngkZGgkJJ3S+L5m3rzT+clPf0LFtOm0t7UzODiEbcPY2BgZMsyfP5/16++ltraaIDCMpTQjo5qxlCad0nhunFtvvZbrrr2WdCaFkgohBD550dvbhx7ht1Y2i9/V1zWuVwtVIW1FNsxRdVIV9z/4c97eupXOjk5GRkbQOmRS6WRqqmYwe/YspLLIG59DBw8yNuYjJXR0dKC1JpVKccH5FzB37lz27d9Pa3sbo6MjeJ5HMlnMzNqTOLmqlrF8qnBna4PjOLR1tontO3eE9mS6LQwH+vb3ELSMCjGcKQC1BdKWZHNZpKdYUPVlRI1ExiwQAu1BaEE2myGbzRJ1PPYfOIDWAts2HD50iNH0KLZtk0qniUQ95s5p5Kz60xG+wWQ0Rhj8rM/w7h6UUuBrMAaptE63D8qGqoaeof43W8ShV17cHI9EzwvGsoI+X4oyB1Ih5DRMc6Azj05IjDbQ70OFg4goKLYQlS5EBEooli9fzm9+8wHxuMCybDZu3EhtbS250Qx05DGDPhzJYZIKYQvo9RGVLmJ4vC0usqA1i5lqYyUi2otE85l87iUZdVyvOBFTVtSSMqK0PpTBBLrAoi3ZQjQ7fVQgUHEb1ZJHjmlkbwDZEMeJ0NbWxp49HzF5cgylLAYG8rz7zjtElIvOhoguH+mDjClUl48cDpGehTiUKxDhUIDuzmJKLWRHoM1QTjoR6fqBP0Vq5FeHxsY2CsfuDqZb0qsvNk7c02GlBcUWJC2o9cCTUONCXRQqItAQR8cVEWmzb+9eUqkMUc/Ftm3mzq3j0Y0bGRwdQJVEMA0xKHOg0oXGOExyoDIClQ7GhrDawSuKa29KXAcnOVLE3J6RdPZRIa0lVvm8eT3AN7reemvarfetuiYVZtbdccdtYs6X5gR9w/3KaIRUEuHKAjMLAbYADSIICXXIY489RiIRY+GiRZSXl1NTU83tt3+Pffv20XhaI+mYRiQ98MevKQEmG6ILykmXxpLmlTdeUT/9/s9JuLF199529/qyhrO7C36KMeKJJ56QV1xxRSEZSrhh7tzK21esuOGExZdehivdMJVPST/vT/Bk4X76WLls2LCB6upqli5eSmACgiBgeHgYKSWxaIxQh2BASDExx3EjRKTD4NgAm1/ezF3rfnhg796xHzDMAwCPP/64ampq0uIYiSRYvVqoteu0NuGk6DTWLlt23tVfu3yZd9qpjUydPA2NJpvL/k4vARB1PTSGVCo10as4jjOhbI46C2EYTsj7tvY28/Qvf8Urr7z64dat+/8518fjAjmsV31XrgbWrFmjj2ceKSFECAJj9DmlM/iHmbWVZy+57NKihoZTxaxZs0gmk2itCYIAMChlHSPvbWzLIZVOfdxWZjIEgU8sVhAgyViSRzY+En772+tUMsaK3sPyx0IYjDGfy5L72KwUEoEkWcnCeDn67IUn6n2dL5uu9HtmVO82P3pgpZl3cY3Z3f6i6c19YAaDHeb5LQ+Y7919telMvWs6U++a3twHZvnKheaMC6ab5iObTG/uA9OX/63Zefi54EvnFJnyU+SzTU1N6nhG1vHMFgMYc662TlqkI6Wl1lWxOGLlyhV6etl08vk8trA4fPgwHe1tOM64FlQOLS0tvPb66xNdX6TQa9Dc3EFnRye2bZPNZqmqqhJnnnkGo/16638++VR4PMf109wgw2uEM2sXMTAYNCxe/BUu+soiMTQ2jFKKwIQMDQ1z0kkzKCkpxfd9DIbS0hI8zyMIfIwxKCxqa2sJQ8F7297DFha+74MWYk5Dgxnr4RXzKVg+w64yPP/j53MlxU72uutvIKIi2JaNZVlk/LTp7OwMO7t6dXdXF57noY1mcGBQHzx4QKdSKWzbwg99XNc1kYjRTz31tOnu7zFTS6eSkPEgl8sYZwpXYYCm4xhNx8XWhAJhZsxRS4IgmLur+cPgYNtBevt6AGhraxPt7W2qu2tQvv322wwPD5uIcI0RRnZ3Z+S2bduIOK4uUiVhZ2e7sGxke0eHuPHGFeLRxx41b+5409627X3pOlgIA098ssMqPhXgE4QnzGKJhl9JAZGIgxvxmFZWFqbTqaGDB9resG1qYvHoya7ruvX19fh5/93XX383OW1asrZqRrWcNbuO5p27jrz+2q7VZeW2Hhn2/9FAhRuhN9CsqUzwr9u2ERyT+1/IRBeAqJzNvxk4RftszGTYNtRKChgCDtbVkejOUWMJ5va100+eTaeeR/TIYU7J57kqm2M0HOBeoAeg8ZxJ01P5zKmZTHpv6y4OfBad/A8N1xUFNfIFsgAAAABJRU5ErkJggg==");
+  --ooz-scan: repeating-linear-gradient(rgba(204, 255, 0, .035) 0 1px, transparent 1px 3px);
+  --ooz-dash: linear-gradient(90deg, rgba(204, 255, 0, .42) 50%, transparent 0) 0 100% / 8px 1.5px repeat-x;
+  --ooz-melt-slime: linear-gradient(90deg, rgba(204, 255, 0, .06), transparent 45%), linear-gradient(#3d7200, #2f5e00);
+  --ooz-melt-slime-v: linear-gradient(rgba(204, 255, 0, .08), transparent 45%), linear-gradient(#3d7200, #2f5e00);
+  --ooz-melt-hover: linear-gradient(#4a8600, #3a6c00);
+  --ooz-melt-on: linear-gradient(#e8ff4a, #ccff00 55%, #b2e600);
+}
+
+/* ---------------------------------------------- Vat monitor: file explorer */
+body.ooz-tabs-monitor .workspace-split.mod-sidedock .nav-files-container {
+  background: var(--ooz-scan), #0c1c00;
+  border-radius: 12px;
+  margin: 4px 8px 8px;
+  padding: 6px;
+  box-shadow: inset 0 0 0 2px #eeff2e, inset 0 0 0 4px rgba(10, 26, 0, .6), inset 0 0 18px rgba(0, 0, 0, .6), 0 0 14px rgba(230, 255, 0, .3);
+}
+body.ooz-tabs-monitor .workspace-split.mod-sidedock .nav-files-container .tree-item-children { border-inline-start: 1px solid rgba(204, 255, 0, .25); }
+body.ooz-tabs-monitor .workspace-split.mod-sidedock .nav-files-container .tree-item .tree-item-self {
+  background: var(--ooz-dash);
+  box-shadow: none;
+  border-radius: 4px;
+  margin-bottom: 0;
+  min-height: 28px;
+  font-weight: 400;
+}
+body.ooz-tabs-monitor .workspace-split.mod-sidedock .nav-files-container .tree-item-self::after { display: none !important; }
+body.ooz-tabs-monitor .workspace-split.mod-sidedock .nav-files-container .tree-item-self :is(.tree-item-inner, .nav-file-tag) {
+  font-family: var(--ooz-lcd);
+  font-size: 1.25em;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #e6ff9a;
+  text-shadow: none;
+}
+body.ooz-tabs-monitor .workspace-split.mod-sidedock .nav-files-container .tree-item-self :is(.tree-item-icon, .collapse-icon) { color: #e6ff9a; --icon-color: #e6ff9a; }
+body.ooz-tabs-monitor .workspace-split.mod-sidedock .nav-files-container .tree-item .tree-item-self:hover:not(.is-active) { background: rgba(204, 255, 0, .12); }
+body.ooz-tabs-monitor .workspace-split.mod-sidedock .nav-files-container .tree-item .tree-item-self:is(.is-active, .is-selected) {
+  background: var(--ooz-skull-img) calc(100% - 8px) 50% / 18px no-repeat, #ccff00;
+  box-shadow: 0 0 10px rgba(230, 255, 0, .45);
+  padding-inline-end: 32px;
+}
+body.ooz-tabs-monitor .workspace-split.mod-sidedock .nav-files-container .tree-item-self:is(.is-active, .is-selected) :is(.tree-item-inner, .tree-item-icon, .collapse-icon, .nav-file-tag) { color: #102400; --icon-color: #102400; }
+
+/* ------------------------------------------------ Vat monitor: main tab bar */
+body.ooz-tabs-monitor .workspace-split.mod-root .workspace-tab-header-container-inner {
+  gap: 0;
+  padding: 4px;
+  margin-block: 4px;
+  background: var(--ooz-scan), #0c1c00 !important;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px #eeff2e, inset 0 0 0 4px rgba(10, 26, 0, .6), 0 0 12px rgba(230, 255, 0, .28);
+}
+body.ooz-tabs-monitor .workspace-split.mod-root .workspace-tab-header {
+  height: 26px;
+  background: none;
+  box-shadow: inset -1.5px 0 0 rgba(204, 255, 0, .3);
+  border-radius: 4px;
+}
+body.ooz-tabs-monitor .workspace-split.mod-root .workspace-tab-header::after { display: none !important; }
+body.ooz-tabs-monitor .workspace-split.mod-root .workspace-tab-header .workspace-tab-header-inner-title {
+  font-family: var(--ooz-lcd);
+  font-size: 1.3em;
+  letter-spacing: .05em;
+  color: #e6ff9a;
+  text-shadow: none;
+}
+body.ooz-tabs-monitor .workspace-split.mod-root .workspace-tab-header :is(.workspace-tab-header-inner-icon, .workspace-tab-header-inner-close-button) { color: #e6ff9a; --icon-color: #e6ff9a; }
+body.ooz-tabs-monitor .workspace-split.mod-root .workspace-tab-header:hover:not(.is-active) { background: rgba(204, 255, 0, .12); }
+body.ooz-tabs-monitor .workspace-split.mod-root .workspace-tab-header.is-active { background: #ccff00; box-shadow: 0 0 10px rgba(230, 255, 0, .45); }
+
+/* -------------------------------------------- Melted column: file explorer
+   One column of slime with no gaps. Each row hangs a different distance off
+   the right edge, like it's melting; the open file reaches all the way out. */
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container {
+  --nav-item-children-margin-start: 0px;
+  --nav-item-children-padding-start: 0px;
+  padding-inline: 6px 8px;
+}
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item-children { border-inline-start: none; margin-inline-start: 0; padding-inline-start: 0; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item .tree-item-self {
+  --ooz-melt: 14px;
+  --ooz-melt-r: 16px;
+  margin-block: 0;
+  margin-inline-end: var(--ooz-melt);
+  min-height: 28px;
+  border-radius: var(--ooz-melt-tl, 0px) var(--ooz-melt-r) var(--ooz-melt-r) var(--ooz-melt-bl, 0px);
+  background: var(--ooz-melt-slime);
+  box-shadow:
+    inset 2px 0 0 #eeff2e,
+    inset -2px 0 0 #eeff2e,
+    inset 0 var(--ooz-melt-t, 0px) 0 #eeff2e,
+    inset 0 calc(-1 * var(--ooz-melt-b, 0px)) 0 #eeff2e,
+    inset 0 1px 0 rgba(10, 26, 0, .5),
+    inset 0 -1px 0 rgba(204, 255, 0, .12);
+  color: #f5ffd0;
+}
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item-self::after { display: none !important; }
+/* the vault name row stays plain text above the column */
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .nav-folder.mod-root > .nav-folder-title { background: none; box-shadow: none; margin-inline-end: 0; }
+/* nested rows stay in the one column and indent their label instead */
+body.ooz-tabs-melted .nav-files-container .nav-folder.mod-root > .tree-item-children .tree-item-children .tree-item-self { padding-inline-start: 38px; }
+body.ooz-tabs-melted .nav-files-container .nav-folder.mod-root > .tree-item-children .tree-item-children .tree-item-children .tree-item-self { padding-inline-start: 54px; }
+body.ooz-tabs-melted .nav-files-container .nav-folder.mod-root > .tree-item-children .tree-item-children .tree-item-children .tree-item-children .tree-item-self { padding-inline-start: 70px; }
+/* close the column at its top and bottom */
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .nav-folder.mod-root > .tree-item-children > .tree-item:first-child > .tree-item-self { --ooz-melt-t: 2px; --ooz-melt-tl: 12px; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .nav-folder.mod-root > .tree-item-children > .tree-item:last-child:is(.nav-file, .is-collapsed) > .tree-item-self,
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .nav-folder.mod-root > .tree-item-children > .tree-item:last-child:not(.is-collapsed) > .tree-item-children > .tree-item:last-child:is(.nav-file, .is-collapsed) > .tree-item-self { --ooz-melt-b: 2px; --ooz-melt-bl: 12px; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item-self :is(.tree-item-inner, .tree-item-icon, .collapse-icon, .nav-file-tag) { color: #f5ffd0; --icon-color: #f5ffd0; text-shadow: none; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .nav-folder-title { font-family: var(--ooz-pixel); }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item .tree-item-self:hover:not(.is-active) { background: var(--ooz-melt-hover); }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item .tree-item-self:is(.is-active, .is-selected) {
+  --ooz-melt: 0px;
+  z-index: 1;
+  border-radius: 4px 22px 22px 4px;
+  background: var(--ooz-melt-on);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 220, .55), 0 0 10px rgba(230, 255, 0, .45);
+  font-weight: 600;
+}
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item-self:is(.is-active, .is-selected) :is(.tree-item-inner, .tree-item-icon, .collapse-icon, .nav-file-tag) { color: #102400; --icon-color: #102400; }
+/* how far each row melts: lumps on a 7-row cycle */
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item:nth-child(7n+1) > .tree-item-self:not(.is-active, .is-selected) { --ooz-melt: 10px; --ooz-melt-r: 16px; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item:nth-child(7n+2) > .tree-item-self:not(.is-active, .is-selected) { --ooz-melt: 20px; --ooz-melt-r: 22px; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item:nth-child(7n+3) > .tree-item-self:not(.is-active, .is-selected) { --ooz-melt: 14px; --ooz-melt-r: 14px; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item:nth-child(7n+4) > .tree-item-self:not(.is-active, .is-selected) { --ooz-melt: 24px; --ooz-melt-r: 20px; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item:nth-child(7n+5) > .tree-item-self:not(.is-active, .is-selected) { --ooz-melt: 12px; --ooz-melt-r: 18px; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item:nth-child(7n+6) > .tree-item-self:not(.is-active, .is-selected) { --ooz-melt: 18px; --ooz-melt-r: 24px; }
+body.ooz-tabs-melted .workspace-split.mod-sidedock .nav-files-container .tree-item:nth-child(7n+7) > .tree-item-self:not(.is-active, .is-selected) { --ooz-melt: 8px;  --ooz-melt-r: 15px; }
+
+/* ---------------------------------------------- Melted column: main tab bar
+   One bar of slime; each tab drips down by its own amount. */
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header-container-inner { gap: 0; align-items: flex-start; padding: 4px 4px 0; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header {
+  --ooz-melt: 3px;
+  --ooz-melt-r: 8px;
+  height: calc(26px + var(--ooz-melt));
+  padding-bottom: var(--ooz-melt);
+  border-radius: 0 0 var(--ooz-melt-r) var(--ooz-melt-r);
+  background: var(--ooz-melt-slime-v);
+  box-shadow:
+    inset 0 2px 0 #eeff2e,
+    inset 0 -2px 0 #eeff2e,
+    inset var(--ooz-rim-l, 0px) 0 0 #eeff2e,
+    inset calc(-1 * var(--ooz-rim-r, 0px)) 0 0 #eeff2e,
+    inset -1px 0 0 rgba(10, 26, 0, .45);
+  color: #f5ffd0;
+}
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:first-child { --ooz-rim-l: 2px; border-top-left-radius: 8px; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:last-child,
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:has(+ :not(.workspace-tab-header)) { --ooz-rim-r: 2px; border-top-right-radius: 8px; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header::after { display: none !important; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header :is(.workspace-tab-header-inner-title, .workspace-tab-header-inner-icon, .workspace-tab-header-inner-close-button) { color: #f5ffd0; --icon-color: #f5ffd0; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:hover:not(.is-active) { background: var(--ooz-melt-hover); }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header.is-active {
+  --ooz-melt: 8px;
+  --ooz-melt-r: 12px;
+  z-index: 1;
+  background: var(--ooz-melt-on);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 220, .55), 0 0 10px rgba(230, 255, 0, .45);
+}
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:nth-child(7n+1):not(.is-active) { --ooz-melt: 3px; --ooz-melt-r: 8px; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:nth-child(7n+2):not(.is-active) { --ooz-melt: 6px; --ooz-melt-r: 11px; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:nth-child(7n+3):not(.is-active) { --ooz-melt: 2px; --ooz-melt-r: 7px; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:nth-child(7n+4):not(.is-active) { --ooz-melt: 7px; --ooz-melt-r: 10px; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:nth-child(7n+5):not(.is-active) { --ooz-melt: 4px; --ooz-melt-r: 9px; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:nth-child(7n+6):not(.is-active) { --ooz-melt: 5px; --ooz-melt-r: 12px; }
+body.ooz-tabs-melted .workspace-split.mod-root .workspace-tab-header:nth-child(7n+7):not(.is-active) { --ooz-melt: 1px; --ooz-melt-r: 6px; }
+
 /* -------------------------------------------- ribbon: sewer pipe mouths */
 .workspace-ribbon.mod-left .side-dock-actions { gap: 4px; padding-top: 4px; }
 .workspace-ribbon.mod-left .side-dock-ribbon-action {
@@ -1104,6 +1297,22 @@ body {
 .modal-container .modal-bg { background: rgba(4, 12, 0, .6); }
 .vertical-tab-header { background: #0f1f00; }
 .vertical-tab-nav-item.is-active { background: var(--ooz-core); color: #102400; }
+/* Settings list: Obsidian's own selected-row colours can win over the line above,
+   which left dark text on a dark row. Set its variables too, and pin the row. */
+.vertical-tab-header {
+  --nav-item-background-active: var(--ooz-core);
+  --nav-item-color-active: #102400;
+}
+.vertical-tab-header .vertical-tab-nav-item.is-active,
+.vertical-tab-header .vertical-tab-nav-item.is-active:hover {
+  background: var(--ooz-core) !important;
+  color: #102400 !important;
+  box-shadow: var(--ooz-blob-shadow-on);
+}
+.vertical-tab-header .vertical-tab-nav-item.is-active :is(.vertical-tab-nav-item-icon, .vertical-tab-nav-item-icon .svg-icon, .vertical-tab-nav-item-chevron) {
+  color: #102400 !important;
+  --icon-color: #102400;
+}
 button.mod-cta { background: var(--ooz-core); color: #102400; }
 button.mod-cta:hover { background: var(--ooz-rim); }
 
