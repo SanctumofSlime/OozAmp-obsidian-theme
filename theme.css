@@ -1297,6 +1297,22 @@ body {
 .modal-container .modal-bg { background: rgba(4, 12, 0, .6); }
 .vertical-tab-header { background: #0f1f00; }
 .vertical-tab-nav-item.is-active { background: var(--ooz-core); color: #102400; }
+/* Settings list: Obsidian's own selected-row colours can win over the line above,
+   which left dark text on a dark row. Set its variables too, and pin the row. */
+.vertical-tab-header {
+  --nav-item-background-active: var(--ooz-core);
+  --nav-item-color-active: #102400;
+}
+.vertical-tab-header .vertical-tab-nav-item.is-active,
+.vertical-tab-header .vertical-tab-nav-item.is-active:hover {
+  background: var(--ooz-core) !important;
+  color: #102400 !important;
+  box-shadow: var(--ooz-blob-shadow-on);
+}
+.vertical-tab-header .vertical-tab-nav-item.is-active :is(.vertical-tab-nav-item-icon, .vertical-tab-nav-item-icon .svg-icon, .vertical-tab-nav-item-chevron) {
+  color: #102400 !important;
+  --icon-color: #102400;
+}
 button.mod-cta { background: var(--ooz-core); color: #102400; }
 button.mod-cta:hover { background: var(--ooz-rim); }
 
